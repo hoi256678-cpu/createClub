@@ -22,6 +22,30 @@ app.use("/api/community/posts", express.json({ limit: "15mb" }));
 app.use(express.json());
 app.use(cookieParser());
 
+// Vercel 서버리스: 요청이 올 때 DB에 연결하고, 같은 인스턴스에서는 연결을 재사용한다.
+// (로컬 `npm start`는 아래 start()에서 미리 연결하므로 여기서는 바로 통과)
+let connecting = null;
+function connectDb() {
+  if (!MONGODB_URI || mongoose.connection.readyState === 1) return Promise.resolve();
+  if (!connecting) {
+    connecting = mongoose.connect(MONGODB_URI).catch((err) => {
+      connecting = null;
+      throw err;
+    });
+  }
+  return connecting;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await connectDb();
+    next();
+  } catch (err) {
+    console.error("MongoDB 연결 실패:", err.message);
+    res.status(503).json({ error: "데이터베이스에 연결할 수 없습니다." });
+  }
+});
+
 app.get("/api/health", (req, res) => {
   const mongoConnected = mongoose.connection.readyState === 1;
   res.json({
