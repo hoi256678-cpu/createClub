@@ -24,12 +24,12 @@
 > 코드는 AI 코딩 에이전트 **Claude Code**가 작성했고, 저는 **무엇을 왜 만들지 정하고, 설계를 승인하고, 결과를 직접 써 보며 검증하는 역할**을 맡았습니다.
 > 대신 "AI에게 말로 시키고 끝"이 되지 않도록, 기능 하나마다 아래 과정을 거쳤습니다.
 >
-> 1. **설계 대화** — 기능의 목적과 범위를 AI와 주고받으며 정하고, 결정 사항을 설계 문서로 남김 ([`docs/superpowers/specs`](docs/superpowers/specs), 16개)
-> 2. **구현 계획** — 설계를 작은 작업 단위로 쪼갠 계획서 작성 ([`docs/superpowers/plans`](docs/superpowers/plans), 17개)
+> 1. **설계 대화** — 기능의 목적과 범위를 AI와 주고받으며 정하고, 결정 사항을 설계 문서로 남김 (16개)
+> 2. **구현 계획** — 설계를 작은 작업 단위로 쪼갠 계획서 작성 (17개)
 > 3. **구현 + 리뷰** — 작업마다 테스트를 먼저 쓰고 구현한 뒤, 별도의 리뷰 에이전트가 코드를 검토하고 지적 사항을 고침
 > 4. **실제 화면 검증** — 배포된 사이트에서 내담자·상담사·관리자 계정으로 직접 눌러 보며 확인
 >
-> 그 결과 커밋 218개, 백엔드 테스트 218개가 쌓였습니다. 설계 문서와 계획서는 모두 저장소에 그대로 두었습니다.
+> 그 결과 커밋 218개, 백엔드 테스트 218개가 쌓였습니다. 설계 문서와 계획서는 별도 저장소에 보관하고 있습니다.
 
 ## 데모
 
@@ -126,7 +126,6 @@ server/
 ├─ models/           # User, ChatRoom, Post, Report, Notification, MoodEntry, TestResult
 ├─ routes/           # auth, counseling, community, admin, notifications, mood, test
 └─ tests/            # API 테스트 218개
-docs/superpowers/    # 기능별 설계 문서(specs)와 구현 계획(plans)
 ```
 
 ## 로컬에서 실행하기
@@ -152,4 +151,4 @@ BACKEND_URL=http://localhost:4000 npm run dev   # http://localhost:3000
 | 2026.08 | 앱 화면 전체, 커뮤니티 백엔드, 상담 배정·채팅, 관리자 패널, 알림, 기분 캘린더, 공지·이미지 첨부, 심리검사 표준 척도 교체 |
 | 2026.12 | 백엔드를 Railway에서 Vercel 서버리스로 이전 (DB 연결 재사용, 서울 리전) |
 
-자세한 결정 과정은 [`docs/superpowers/specs`](docs/superpowers/specs)의 설계 문서에 날짜순으로 남아 있습니다.
+자세한 결정 과정은 날짜순 설계 문서로 따로 정리해 두었습니다.
